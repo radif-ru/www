@@ -424,3 +424,75 @@
     });
   }
 })();
+
+/* Сворачиваемые блоки <details class="more">: ключевые результаты видны сразу, подробности — по кнопке.
+   1) Ссылка на якорь внутри свёрнутого блока (с hh, из меню, из текста) сначала раскрывает блок,
+      потом браузер прокручивает к цели, а цель коротко подсвечивается.
+   2) Печать («Скачать PDF», Ctrl+P) раскрывает всё и после печати возвращает как было.
+   3) У раздела с несколькими блоками — кнопка «Развернуть всё / Свернуть всё». Её создаёт скрипт:
+      без JS блоки работают нативно, а мёртвой кнопки нет. */
+(() => {
+  "use strict";
+  const blocks = [...document.querySelectorAll("details.more")];
+  if (!blocks.length) return;
+  const byHash = (hash) => {
+    if (!hash || hash.length < 2) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
+  };
+  const isHidden = (el) => !!el.closest("details:not([open])");
+  const openTo = (el) => {
+    for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  };
+  const flash = (el) => { el.classList.remove("flash"); el.getBoundingClientRect(); el.classList.add("flash"); };
+  const reveal = (hash, scroll) => {
+    const el = byHash(hash);
+    if (!el) return;
+    const hidden = isHidden(el);
+    openTo(el);
+    if (hidden || scroll) el.scrollIntoView({ block: "start" });
+    flash(el);
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    const el = a && byHash(a.hash);
+    if (el && isHidden(el)) openTo(el);
+  });
+  window.addEventListener("hashchange", () => { reveal(location.hash, false); });
+  const initial = byHash(location.hash);
+  if (initial && isHidden(initial)) {
+    openTo(initial);
+    window.addEventListener("load", () => { reveal(location.hash, true); }, { once: true });
+  }
+
+  let printOpened = [];
+  window.addEventListener("beforeprint", () => {
+    printOpened = blocks.filter((d) => !d.open);
+    printOpened.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener("afterprint", () => {
+    printOpened.forEach((d) => { d.open = false; });
+    printOpened = [];
+  });
+
+  document.querySelectorAll("section.card").forEach((section) => {
+    const own = blocks.filter((d) => section.contains(d));
+    const title = section.querySelector("h2");
+    if (own.length < 2 || !title) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn expand-all no-print";
+    const sync = () => {
+      const all = own.every((d) => d.open);
+      btn.textContent = all ? "Свернуть всё" : "Развернуть всё";
+      btn.setAttribute("aria-expanded", String(all));
+    };
+    btn.addEventListener("click", () => {
+      const open = !own.every((d) => d.open);
+      own.forEach((d) => { d.open = open; });
+      sync();
+    });
+    own.forEach((d) => d.addEventListener("toggle", sync));
+    sync();
+    title.after(btn);
+  });
+})();

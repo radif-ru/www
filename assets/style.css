@@ -175,6 +175,35 @@ ul.clean li { margin: 6px 0; }
   margin-top: 14px;
   & .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--faint); margin-bottom: 7px; font-family: var(--mono); }
 }
+/* Сворачиваемые блоки: «Ключевые результаты» видны сразу, подробности — в <details class="more">.
+   Якоря внутри свёрнутого блока раскрывает app.js, печать раскрывает всё. */
+[id] { scroll-margin-top: 76px; }
+.key { margin: 4px 0 2px; }
+.key-title { margin: 0 0 6px; font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent2); }
+.key-list { margin: 0; padding-left: 20px; }
+.key-list li { margin: 6px 0; }
+details.more { margin: 12px 0 2px; }
+details.more > summary {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; max-width: 100%; cursor: pointer; list-style: none; user-select: none;
+  padding: 7px 14px; border-radius: 18px; border: 1px solid var(--chip-border); background: var(--chip);
+  font-weight: 600; font-size: 0.9rem; color: var(--text); transition: border-color .15s, background .15s; -webkit-tap-highlight-color: transparent;
+  &::-webkit-details-marker { display: none; }
+  &::before { content: ""; width: 6px; height: 6px; margin-right: 2px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); transition: transform .2s; }
+  &:hover, &:active { border-color: var(--accent); background: var(--chip-border); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  & .more-hint { color: var(--muted); font-weight: 400; }
+  & .more-close { display: none; }
+}
+details.more[open] > summary {
+  &::before { transform: rotate(45deg); }
+  & .more-open, & .more-hint { display: none; }
+  & .more-close { display: inline; }
+}
+.more-body { padding-top: 6px; }
+.expand-all { position: absolute; top: 22px; right: 24px; padding: 6px 13px; font-size: 0.84rem; -webkit-tap-highlight-color: transparent; }
+@keyframes flash { from { box-shadow: 0 0 0 2px var(--accent); } to { box-shadow: 0 0 0 2px transparent; } }
+.flash { animation: flash 1.8s ease-out; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 .edu-item, .ach-item { padding: 12px 0; }
 .edu-item + .edu-item, .ach-item + .ach-item { border-top: 1px dashed var(--border); }
 .edu-item h3, .ach-item h3 { margin: 0 0 3px; font-size: 1.05rem; }
@@ -336,6 +365,7 @@ body.lb-open > *:not(.lightbox) { visibility: hidden; }
 @media (max-width: 620px) {
   .card { padding: 20px 18px; }
   .job-period { white-space: normal; }
+  .expand-all { position: static; margin: -4px 0 14px; }
 }
 @media print {
   :root { --text: #111; --muted: #333; --faint: #555; }
@@ -351,6 +381,9 @@ body.lb-open > *:not(.lightbox) { visibility: hidden; }
   a { color: #0b3a7a !important; text-decoration: none; }
   .card { background: #fff !important; border: 1px solid #d4dae3; box-shadow: none; backdrop-filter: none; padding: 12px 14px; margin: 10px 0; break-inside: avoid; }
   .job, .gar, .edu-item, .ach-item, blockquote.quote { break-inside: avoid; }
+  details.more > summary { display: none !important; }
+  .key { break-inside: avoid; }
+  .key-title { color: #0b2a4a !important; }
   h2.section-title::before { background: #0b2a4a; }
   .chip { background: #f1f4f8; border: 1px solid #cbd3de; color: #1d2733; font-size: 9.5px; padding: 2px 6px; }
   code { background: #f1f4f8; border: 1px solid #cbd3de; color: #1d2733; }
