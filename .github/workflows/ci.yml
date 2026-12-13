@@ -46,6 +46,20 @@ jobs:
       - name: check_agents_sync
         run: python3 scripts/check_agents_sync.py
 
+  secrets:
+    name: Секреты в истории git (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Вся история репозитория, а не только последний коммит: ключ, удалённый
+      # следующим коммитом, всё равно остаётся публичным. --redact не печатает
+      # значения в лог Actions. Исторические находки (давно перевыпущенные ключи
+      # 2021 года) перечислены в .gitleaksignore, новые роняют гейт.
+      - name: gitleaks
+        run: docker run --rm -v "$PWD":/repo -w /repo zricethezav/gitleaks:v8.30.1 git --redact --no-banner .
+
   lighthouse:
     name: Lighthouse (homepage)
     runs-on: ubuntu-latest

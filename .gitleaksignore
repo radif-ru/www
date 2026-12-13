@@ -1,0 +1,33 @@
+# Исторические находки gitleaks: приватные ключи Let's Encrypt, попавшие в репозиторий в декабре 2021
+# и удалённые из дерева тогда же. Сертификаты с этими ключами давно истекли, текущие сертификаты
+# выпущены с другими ключами (проверено 13.12.2026 сверкой публичного ключа). Новые находки
+# гейт secrets в CI не пропускает — сюда их не добавлять, а убирать секрет и перевыпускать его.
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/archive/radif.ru-0001/privkey1.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0000_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0001_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0002_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0003_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0004_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0005_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0006_key-certbot.pem:private-key:1
+147e8cc341b23426f91a63d8880acbd5c04be0dd:etc/letsencrypt/keys/0007_key-certbot.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/archive/django.radif.ru/privkey1.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/archive/pro-gidroizolyaciya.ru/privkey1.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/archive/pro-gidroizolyaciya.ru/privkey2.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/archive/pro-gidroizolyaciya.ru/privkey3.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/archive/radif.ru/privkey1.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/keys/0000_key-certbot.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/keys/0001_key-certbot.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/keys/0002_key-certbot.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/keys/0003_key-certbot.pem:private-key:1
+3d38a9eef04e016e4f2f37d44988a7f8aac10d03:etc/letsencrypt/keys/0004_key-certbot.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/archive/django.radif.ru/privkey1.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/archive/pro-gidroizolyaciya.ru/privkey1.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/archive/pro-gidroizolyaciya.ru/privkey2.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/archive/pro-gidroizolyaciya.ru/privkey3.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/archive/radif.ru/privkey1.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/keys/0000_key-certbot.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/keys/0001_key-certbot.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/keys/0002_key-certbot.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/keys/0003_key-certbot.pem:private-key:1
+f636f5c935d59570bd2c81754e1ce22f30e21eb1:etc/letsencrypt/keys/0004_key-certbot.pem:private-key:1

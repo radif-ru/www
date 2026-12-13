@@ -3,7 +3,7 @@
 [![CI](https://github.com/radif-ru/www/actions/workflows/ci.yml/badge.svg)](https://github.com/radif-ru/www/actions/workflows/ci.yml)
 [![website](https://img.shields.io/website?url=https%3A%2F%2Fradif.ru&label=radif.ru&up_message=online&down_message=offline&logo=nginx&logoColor=white)](https://radif.ru)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-a11y_·_SEO_·_best_practices_%E2%89%A590-F44B21?logo=lighthouse&logoColor=white)](./lighthouserc.json)
-[![CI checks](https://img.shields.io/badge/CI_checks-7-2088FF?logo=githubactions&logoColor=white)](./.github/workflows/ci.yml)
+[![CI checks](https://img.shields.io/badge/CI_checks-8-2088FF?logo=githubactions&logoColor=white)](./.github/workflows/ci.yml)
 [![Prettier](https://img.shields.io/badge/Prettier-checked-F7B93E?logo=prettier&logoColor=black)](./.prettierrc.json)
 [![ESLint](https://img.shields.io/badge/ESLint-flat_config-4B32C3?logo=eslint&logoColor=white)](./eslint.config.mjs)
 [![Stylelint](https://img.shields.io/badge/Stylelint-standard-263238?logo=stylelint&logoColor=white)](./.stylelintrc.json)
@@ -56,18 +56,18 @@ HTTP/2 и строгим Content-Security-Policy.
 
 ## Показатели
 
-| Показатель                   | Значение                                                                             | Чем подтверждается                                       |
-| ---------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| Рантайм-зависимостей         | **0** — ни фреймворков, ни сборщиков, ни CDN                                         | [`package.json`](./package.json): только dev-инструменты |
-| Шагов сборки                 | **0** — в прод уходят файлы из репозитория как есть                                  | [`Dockerfile`](./Dockerfile)                             |
-| Внешних запросов на странице | **0** — нет ни шрифтов с CDN, ни аналитики, ни трекеров                              | CSP `script-src 'self'`, [`etc/nginx/`](./etc/nginx)     |
-| Автоматических проверок в CI | **7** — Prettier, Stylelint, ESLint, html-validate, 2 гейта синхронности, Lighthouse | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
-| Проверок в одном `preflight` | **7** до коммита, все детерминированные (без ИИ)                                     | [`scripts/preflight.sh`](./scripts/preflight.sh)         |
-| Порог Lighthouse             | **≥ 90** по accessibility, SEO и best practices                                      | [`lighthouserc.json`](./lighthouserc.json)               |
-| Объём кода сайта             | **~1,9 тыс. строк** — разметка, стили и скрипт целиком                               | [`index.html`](./index.html), [`assets/`](./assets)      |
-| Схем JSON-LD в `@graph`      | **5** — `Person`, `WebSite`, `ProfilePage` и два `SoftwareSourceCode`                | [`index.html`](./index.html), `<head>`                   |
-| Скриншотов демо в галерее    | **5** в WebP, ленивая загрузка по `IntersectionObserver`                             | [`files/screenshots/`](./files/screenshots)              |
-| Подключённых pet-проектов    | **9** git-подмодулей                                                                 | [`.gitmodules`](./.gitmodules)                           |
+| Показатель                   | Значение                                                                                                      | Чем подтверждается                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Рантайм-зависимостей         | **0** — ни фреймворков, ни сборщиков, ни CDN                                                                  | [`package.json`](./package.json): только dev-инструменты |
+| Шагов сборки                 | **0** — в прод уходят файлы из репозитория как есть                                                           | [`Dockerfile`](./Dockerfile)                             |
+| Внешних запросов на странице | **0** — нет ни шрифтов с CDN, ни аналитики, ни трекеров                                                       | CSP `script-src 'self'`, [`etc/nginx/`](./etc/nginx)     |
+| Автоматических проверок в CI | **8** — Prettier, Stylelint, ESLint, html-validate, 2 гейта синхронности, поиск секретов gitleaks, Lighthouse | [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) |
+| Проверок в одном `preflight` | **8** до коммита, все детерминированные (без ИИ)                                                              | [`scripts/preflight.sh`](./scripts/preflight.sh)         |
+| Порог Lighthouse             | **≥ 90** по accessibility, SEO и best practices                                                               | [`lighthouserc.json`](./lighthouserc.json)               |
+| Объём кода сайта             | **~1,9 тыс. строк** — разметка, стили и скрипт целиком                                                        | [`index.html`](./index.html), [`assets/`](./assets)      |
+| Схем JSON-LD в `@graph`      | **5** — `Person`, `WebSite`, `ProfilePage` и два `SoftwareSourceCode`                                         | [`index.html`](./index.html), `<head>`                   |
+| Скриншотов демо в галерее    | **5** в WebP, ленивая загрузка по `IntersectionObserver`                                                      | [`files/screenshots/`](./files/screenshots)              |
+| Подключённых pet-проектов    | **9** git-подмодулей                                                                                          | [`.gitmodules`](./.gitmodules)                           |
 
 ## Возможности
 
@@ -91,8 +91,8 @@ HTTP/2 и строгим Content-Security-Policy.
   сертификатов Let's Encrypt, gzip, кэш-заголовки, healthcheck. Content-Security-Policy — строгий:
   `default-src 'self'`, `script-src 'self'` (без `unsafe-inline`), `object-src 'none'`, плюс HSTS,
   `X-Content-Type-Options`, `Referrer-Policy` и `Permissions-Policy`.
-- **Качество:** Prettier, ESLint (flat config), Stylelint, html-validate, два гейта синхронности
-  и Lighthouse — все семь проверок гоняет CI на GitHub Actions на каждый push в `main` и pull
+- **Качество:** Prettier, ESLint (flat config), Stylelint, html-validate, два гейта синхронности,
+  поиск секретов gitleaks по всей истории git и Lighthouse — все восемь проверок гоняет CI на GitHub Actions на каждый push в `main` и pull
   request. Хендмейд-файлы сайта
   сознательно исключены из автоформатирования, чтобы разметка оставалась читаемой.
 
@@ -201,7 +201,7 @@ npx --yes http-server . -p 8080 -c-1
 Всё детерминированное вынесено в один скрипт — чтобы не держать чек-лист в голове:
 
 ```bash
-./scripts/preflight.sh           # артефакты в индексе, Prettier, 3 линтера, 2 гейта синхронности
+./scripts/preflight.sh           # артефакты и секреты в индексе, Prettier, 3 линтера, 2 гейта синхронности
 ./scripts/preflight.sh --links   # то же + проверка внешних ссылок (перед публикацией)
 ```
 
@@ -222,7 +222,9 @@ JSON-LD, а дата модификации — в JSON-LD и `sitemap.xml`. Р�
 Хендмейд-файлы сайта (`index.html`, `assets/style.css`, `assets/app.js`) намеренно
 отформатированы вручную и добавлены в `.prettierignore`, поэтому Prettier их не трогает.
 CI на GitHub Actions (`.github/workflows/ci.yml`) прогоняет те же линтеры, гейты
-синхронности и Lighthouse на каждый push и pull request.
+синхронности, gitleaks по всей истории git и Lighthouse на каждый push и pull request.
+Исторические находки gitleaks — ключи Let's Encrypt 2021 года, давно перевыпущенные, —
+перечислены в `.gitleaksignore`; новые роняют гейт.
 
 ### Правила для AI-агентов
 

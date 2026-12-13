@@ -38,7 +38,21 @@ check_staged_artifacts() {
   echo "  Индекс чист"
 }
 
+# 2. Секреты в том, что уйдёт в коммит: репозиторий публичный, и ключ, попавший в историю,
+#    остаётся в ней навсегда. Полную историю проверяет CI (job secrets), здесь — индекс.
+GITLEAKS_IMAGE="zricethezav/gitleaks:v8.30.1"
+check_staged_secrets() {
+  if command -v gitleaks >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged --redact --no-banner .
+  elif docker info >/dev/null 2>&1; then
+    docker run --rm -v "$PWD":/repo -w /repo "$GITLEAKS_IMAGE" git --pre-commit --staged --redact --no-banner .
+  else
+    echo "  Нет ни gitleaks, ни Docker — пропускаю, полную историю проверит CI"
+  fi
+}
+
 step "Артефакты в git-индексе" check_staged_artifacts
+step "Секреты в индексе (gitleaks)" check_staged_secrets
 step "Prettier (конфиги и документация)" npm run --silent format:check
 step "Stylelint (CSS)" npm run --silent lint:css
 step "ESLint (JS)" npm run --silent lint:js
